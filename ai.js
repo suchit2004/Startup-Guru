@@ -1,5 +1,6 @@
 /**
  * Startup Guru - AI Integration and Mock Report Engine
+ * Handles communications with the official Google Gemini API and fallback simulation logic.
  */
 
 const AI = {

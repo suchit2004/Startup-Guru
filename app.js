@@ -1,5 +1,6 @@
 /**
- * Startup Guru - Main Application controller
+ * Startup Guru - Main Application Controller
+ * Manages UI transitions, event listeners, localStorage caching, and Chart.js reporting widgets.
  */
 
 // Application State
