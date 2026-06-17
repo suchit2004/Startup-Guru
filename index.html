@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Startup Guru | AI-Powered Startup Idea Validator</title>
+  <!-- Google Fonts & Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+  <!-- Chart.js for Viability Radar -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+  <div class="app-container">
+    
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <div class="logo-icon">S</div>
+        <div class="logo-text">Startup Guru</div>
+      </div>
+      
+      <div class="history-section">
+        <div class="section-label">Validation History</div>
+        <div class="history-list" id="history-list">
+          <!-- Populated dynamically by JS -->
+          <div class="history-item-empty" style="text-align: center; color: var(--text-muted); font-size: 0.8rem; padding: 20px 0;">
+            No validated ideas yet
+          </div>
+        </div>
+      </div>
+      
+      <div class="sidebar-footer">
+        <button class="btn-sidebar btn-sidebar-primary" id="btn-sidebar-new">
+          <i data-lucide="plus" style="width: 16px; height: 16px;"></i>
+          New Validation
+        </button>
+        <button class="btn-sidebar" id="btn-sidebar-config">
+          <i data-lucide="settings" style="width: 16px; height: 16px;"></i>
+          API Configuration
+        </button>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT AREA -->
+    <main class="main-content">
+      
+      <!-- HEADER -->
+      <header class="app-header">
+        <div class="header-title-container">
+          <button class="sidebar-toggle" id="sidebar-toggle">
+            <i data-lucide="menu"></i>
+          </button>
+          <h2 style="font-weight: 800; font-size: 1.25rem; letter-spacing: -0.5px; display: flex; align-items: center; gap: 8px;">
+            <i data-lucide="zap" style="color: var(--primary); fill: var(--primary);"></i>
+            Startup Idea Validator
+          </h2>
+        </div>
+        
+        <div class="api-status-badge" id="api-status-badge">
+          <div class="api-status-dot" id="api-status-dot"></div>
+          <span id="api-status-text">Demo Mode</span>
+        </div>
+      </header>
+
+      <div class="view-container">
+        
+        <!-- VIEW 1: LANDING & INPUT -->
+        <section class="view active" id="view-input">
+          <div class="landing-grid">
+            
+            <div class="intro-panel">
+              <div class="intro-badge">POWERED BY GEMINI AI</div>
+              <h1>Validate Your Startup Idea Instantly</h1>
+              <p>
+                Don't guess if your business concept will succeed. Get objective feedback, SWOT analysis, customer personas, competitor reviews, MVP roadmap, revenue strategies, and slide deck outline instantly.
+              </p>
+              
+              <div class="features-mini-grid">
+                <div class="feature-mini-card">
+                  <i data-lucide="trending-up"></i>
+                  <h3>Market Viability</h3>
+                  <p>Understand feasibility, market size, and unit economics scoring.</p>
+                </div>
+                <div class="feature-mini-card">
+                  <i data-lucide="flame"></i>
+                  <h3>The Roast</h3>
+                  <p>Critical, investor-style roast pointing out potential failure points.</p>
+                </div>
+                <div class="feature-mini-card">
+                  <i data-lucide="users"></i>
+                  <h3>Target Persona</h3>
+                  <p>Get detailed demographic and behavioral target user definitions.</p>
+                </div>
+                <div class="feature-mini-card">
+                  <i data-lucide="presentation"></i>
+                  <h3>Pitch Outline</h3>
+                  <p>Automated slide-by-slide text generation for investor pitches.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Idea Form Card -->
+            <div class="glass-card">
+              <h2 class="form-title">
+                <i data-lucide="lightbulb" style="color: var(--secondary); fill: rgba(236, 72, 153, 0.2);"></i>
+                Describe Your Startup
+              </h2>
+              
+              <form id="startup-form">
+                <div class="form-group">
+                  <label class="form-label" for="startup-name">Startup Name (Optional)</label>
+                  <input class="form-input" type="text" id="startup-name" placeholder="e.g., GreenCart, FinPulse, AutoSort" maxlength="50">
+                </div>
+                
+                <div class="form-group">
+                  <label class="form-label" for="startup-concept">Core Concept / Description *</label>
+                  <textarea class="form-textarea" id="startup-concept" rows="5" placeholder="Explain what problem you are solving, who you are solving it for, and how your solution works..." required maxlength="800"></textarea>
+                  <div class="character-counter" id="char-counter">0 / 800</div>
+                </div>
+                
+                <div class="form-row">
+                  <div class="form-group">
+                    <label class="form-label" for="startup-industry">Industry *</label>
+                    <select class="form-select" id="startup-industry" required>
+                      <option value="" disabled selected>Select industry...</option>
+                      <option value="SaaS & Software">SaaS & Software</option>
+                      <option value="Fintech & Finance">Fintech & Finance</option>
+                      <option value="Healthcare & Healthtech">Healthcare & Healthtech</option>
+                      <option value="E-commerce & Retail">E-commerce & Retail</option>
+                      <option value="AI & Deep Tech">AI & Deep Tech</option>
+                      <option value="Clean Energy & Climate Tech">Clean Energy & Climate Tech</option>
+                      <option value="Edtech & Education">Edtech & Education</option>
+                      <option value="Food & AgriTech">Food & AgriTech</option>
+                      <option value="B2C Apps & Social Media">B2C Apps & Social Media</option>
+                      <option value="Other / General">Other / General</option>
+                    </select>
+                  </div>
+                  
+                  <div class="form-group">
+                    <label class="form-label" for="startup-model">Business Model *</label>
+                    <select class="form-select" id="startup-model" required>
+                      <option value="" disabled selected>Select model...</option>
+                      <option value="SaaS / Subscription">SaaS / Subscription</option>
+                      <option value="Marketplace / Platform">Marketplace / Platform</option>
+                      <option value="Transactional / E-commerce">Transactional / E-commerce</option>
+                      <option value="Freemium / Ad-supported">Freemium / Ad-supported</option>
+                      <option value="B2B Enterprise Sales">B2B Enterprise Sales</option>
+                      <option value="Hardware / D2C Product">Hardware / D2C Product</option>
+                      <option value="Usage-based / API">Usage-based / API</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="form-row">
+                  <div class="form-group">
+                    <label class="form-label" for="target-region">Target Region</label>
+                    <input class="form-input" type="text" id="target-region" placeholder="e.g., Global, US, Europe, Asia" value="Global">
+                  </div>
+                  
+                  <div class="form-group">
+                    <label class="form-label" for="funding-stage">Target Launch Budget</label>
+                    <select class="form-select" id="funding-stage">
+                      <option value="Bootstrapped (Under $10k)">Bootstrapped (Under $10k)</option>
+                      <option value="Lean Start ($10k - $50k)">Lean Start ($10k - $50k)</option>
+                      <option value="Seed Capital ($50k+)">Seed Capital ($50k+)</option>
+                    </select>
+                  </div>
+                </div>
+                
+                <button type="submit" class="btn-sidebar btn-sidebar-primary" style="margin-top: 10px; font-size: 1rem; padding: 14px;">
+                  <i data-lucide="sparkles" style="width: 18px; height: 18px;"></i>
+                  Generate Validation Report
+                </button>
+              </form>
+            </div>
+            
+          </div>
+        </section>
+
+        <!-- VIEW 2: LOADING -->
+        <section class="view" id="view-loading">
+          <div class="glass-card loader-container">
+            <div class="loader-spinner-wrapper">
+              <div class="loader-pulse"></div>
+              <div class="loader-spinner"></div>
+            </div>
+            
+            <div class="loader-text" id="loader-title">Analyzing Concept...</div>
+            
+            <div class="loader-steps">
+              <div class="loader-step active" id="step-market">
+                <span class="loader-step-icon"><i data-lucide="search" style="width:14px; height:14px;"></i></span>
+                Scanning industry & market sizing...
+              </div>
+              <div class="loader-step pending" id="step-swot">
+                <span class="loader-step-icon"><i data-lucide="shield-alert" style="width:14px; height:14px;"></i></span>
+                Building SWOT & viability metrics...
+              </div>
+              <div class="loader-step pending" id="step-roast">
+                <span class="loader-step-icon"><i data-lucide="skull" style="width:14px; height:14px;"></i></span>
+                Formulating investor critique roast...
+              </div>
+              <div class="loader-step pending" id="step-pitch">
+                <span class="loader-step-icon"><i data-lucide="presentation" style="width:14px; height:14px;"></i></span>
+                Drafting pitch deck and roadmap...
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 3: REPORT -->
+        <section class="view" id="view-report">
+          <!-- Report Header -->
+          <div class="report-header">
+            <div class="report-title-area">
+              <h1 id="rep-startup-name" style="font-size: 2rem; font-weight: 800; letter-spacing: -1px; background: linear-gradient(to right, #fff, var(--text-secondary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Startup Name</h1>
+              <div class="report-tagline" id="rep-startup-tagline">Startup industry / Business model description</div>
+            </div>
+            
+            <div class="report-actions">
+              <button class="btn-action" id="btn-rep-edit">
+                <i data-lucide="edit-3" style="width:16px; height:16px;"></i>
+                Edit Idea
+              </button>
+              <button class="btn-action" id="btn-rep-print">
+                <i data-lucide="download" style="width:16px; height:16px;"></i>
+                Export PDF
+              </button>
+              <button class="btn-action btn-action-primary" id="btn-rep-new">
+                <i data-lucide="plus" style="width:16px; height:16px;"></i>
+                New Idea
+              </button>
+            </div>
+          </div>
+
+          <!-- Navigation Tabs -->
+          <div class="report-tabs">
+            <button class="report-tab active" data-tab="tab-dashboard">
+              <i data-lucide="layout-dashboard" style="width:16px; height:16px;"></i> Dashboard
+            </button>
+            <button class="report-tab" data-tab="tab-market">
+              <i data-lucide="users" style="width:16px; height:16px;"></i> Market & Target
+            </button>
+            <button class="report-tab" data-tab="tab-competitors">
+              <i data-lucide="swords" style="width:16px; height:16px;"></i> Competitor & SWOT
+            </button>
+            <button class="report-tab" data-tab="tab-roadmap">
+              <i data-lucide="map" style="width:16px; height:16px;"></i> Revenue & MVP
+            </button>
+            <button class="report-tab" data-tab="tab-pitch">
+              <i data-lucide="presentation" style="width:16px; height:16px;"></i> Pitch Outline
+            </button>
+          </div>
+
+          <!-- TAB CONTENTS -->
+          
+          <!-- TAB 1: DASHBOARD -->
+          <div class="tab-content active" id="tab-dashboard">
+            <div class="dashboard-grid">
+              
+              <div class="dashboard-left">
+                <!-- Viability score -->
+                <div class="glass-card score-card">
+                  <div class="score-container">
+                    <svg class="score-svg">
+                      <defs>
+                        <linearGradient id="scoreGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                          <stop offset="0%" stop-color="var(--primary)" />
+                          <stop offset="100%" stop-color="var(--secondary)" />
+                        </linearGradient>
+                      </defs>
+                      <circle class="score-circle-bg" cx="80" cy="80" r="70"></circle>
+                      <circle class="score-circle-val" cx="80" cy="80" r="70" id="score-ring"></circle>
+                    </svg>
+                    <div class="score-text-wrapper">
+                      <span class="score-number" id="lbl-score">82</span>
+                      <span class="score-lbl">Score</span>
+                    </div>
+                  </div>
+                  
+                  <div class="score-rating" id="lbl-score-rating">High Viability</div>
+                  <div class="score-desc" id="lbl-score-desc">This concept shows solid market alignment and operational feasibility, with standard execution risks.</div>
+                </div>
+
+                <!-- Investor Roast -->
+                <div class="glass-card roast-card">
+                  <div class="roast-header">
+                    <i data-lucide="skull" style="width: 20px; height: 20px;"></i>
+                    Roast My Startup (VC Angle)
+                  </div>
+                  <p class="roast-content" id="lbl-roast-content">
+                    "Honestly, this sounds like a solution looking for a problem. You're building a marketplace for a demographic that hates using apps, and your pricing assumes they will pay premium rates. Prepare to spend your entire pre-seed on ads just to get 10 clicks."
+                  </p>
+                </div>
+              </div>
+
+              <div class="dashboard-right">
+                <!-- Viability Breakdown Chart -->
+                <div class="glass-card chart-card">
+                  <h3 style="font-size: 1.1rem; font-weight: 700; margin-bottom: 16px;">Viability Breakdown</h3>
+                  <div style="position: relative; flex: 1; min-height: 250px; display: flex; align-items: center; justify-content: center;">
+                    <canvas id="viability-chart"></canvas>
+                  </div>
+                </div>
+              </div>
+              
+            </div>
+          </div>
+
+          <!-- TAB 2: MARKET & TARGET -->
+          <div class="tab-content" id="tab-market">
+            <div style="display: flex; flex-direction: column; gap: 24px;">
+              <!-- Problem & Solution -->
+              <div class="glass-card">
+                <div class="card-header-with-icon">
+                  <div class="card-header-icon"><i data-lucide="alert-circle"></i></div>
+                  <h3 class="card-title">Problem & Solution Assessment</h3>
+                </div>
+                
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px;">
+                  <div>
+                    <h4 style="font-size:0.95rem; font-weight:700; margin-bottom:12px; color: #f87171;">Core Problem Validity</h4>
+                    <div class="analysis-points" id="lbl-problems-list">
+                      <!-- Populated dynamically -->
+                    </div>
+                  </div>
+                  <div>
+                    <h4 style="font-size:0.95rem; font-weight:700; margin-bottom:12px; color: #34d399;">Proposed Solution Value</h4>
+                    <div class="analysis-points" id="lbl-solutions-list">
+                      <!-- Populated dynamically -->
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Persona -->
+              <div class="glass-card">
+                <div class="card-header-with-icon blue">
+                  <div class="card-header-icon"><i data-lucide="user-check"></i></div>
+                  <h3 class="card-title">Primary Target Audience Persona</h3>
+                </div>
+                
+                <div class="persona-grid">
+                  <div class="persona-profile">
+                    <div class="persona-avatar" id="lbl-persona-avatar">JD</div>
+                    <div class="persona-name" id="lbl-persona-name">Jane Doe</div>
+                    <div class="persona-role" id="lbl-persona-role">The Modern Freelancer</div>
+                    
+                    <div class="persona-meta">
+                      <div class="persona-meta-item"><strong>Age:</strong> <span id="lbl-persona-age">25 - 40</span></div>
+                      <div class="persona-meta-item"><strong>Income:</strong> <span id="lbl-persona-income">$60k - $120k</span></div>
+                      <div class="persona-meta-item"><strong>Location:</strong> <span id="lbl-persona-location">Urban centers</span></div>
+                    </div>
+                  </div>
+                  
+                  <div class="persona-details">
+                    <div class="persona-details-block">
+                      <h4>User Profile & Behaviors</h4>
+                      <p id="lbl-persona-behaviors">Tech-savvy, values efficiency, balances multiple concurrent income streams, actively looks for tools that reduce administrative burden.</p>
+                    </div>
+                    <div class="persona-details-block">
+                      <h4>Core Pain Points</h4>
+                      <p id="lbl-persona-painpoints">Wastes hours chasing invoices, finds traditional accounting platforms overwhelming, lacks unified tracking for micro-business operations.</p>
+                    </div>
+                    <div class="persona-details-block">
+                      <h4>Buying Trigger</h4>
+                      <p id="lbl-persona-triggers">Losing track of client billing, recommendation from industry groups, or a frustrating tax-filing cycle.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 3: COMPETITORS & SWOT -->
+          <div class="tab-content" id="tab-competitors">
+            <div style="display: flex; flex-direction: column; gap: 24px;">
+              <!-- SWOT -->
+              <div class="glass-card">
+                <div class="card-header-with-icon emerald">
+                  <div class="card-header-icon"><i data-lucide="shield-check"></i></div>
+                  <h3 class="card-title">Strategic SWOT Analysis</h3>
+                </div>
+                
+                <div class="swot-grid">
+                  <!-- Strengths -->
+                  <div class="swot-card swot-strengths">
+                    <div class="swot-card-title"><i data-lucide="plus-circle" style="width:16px; height:16px;"></i> Strengths</div>
+                    <ul class="swot-list" id="lbl-swot-strengths">
+                      <!-- Dynamic list -->
+                    </ul>
+                  </div>
+                  <!-- Weaknesses -->
+                  <div class="swot-card swot-weaknesses">
+                    <div class="swot-card-title"><i data-lucide="minus-circle" style="width:16px; height:16px;"></i> Weaknesses</div>
+                    <ul class="swot-list" id="lbl-swot-weaknesses">
+                      <!-- Dynamic list -->
+                    </ul>
+                  </div>
+                  <!-- Opportunities -->
+                  <div class="swot-card swot-opportunities">
+                    <div class="swot-card-title"><i data-lucide="globe" style="width:16px; height:16px;"></i> Opportunities</div>
+                    <ul class="swot-list" id="lbl-swot-opportunities">
+                      <!-- Dynamic list -->
+                    </ul>
+                  </div>
+                  <!-- Threats -->
+                  <div class="swot-card swot-threats">
+                    <div class="swot-card-title"><i data-lucide="alert-triangle" style="width:16px; height:16px;"></i> Threats</div>
+                    <ul class="swot-list" id="lbl-swot-threats">
+                      <!-- Dynamic list -->
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Competitors -->
+              <div class="glass-card">
+                <div class="card-header-with-icon rose">
+                  <div class="card-header-icon"><i data-lucide="swords"></i></div>
+                  <h3 class="card-title">Competitive Landscape</h3>
+                </div>
+                
+                <div class="table-container">
+                  <table class="comp-table">
+                    <thead>
+                      <tr>
+                        <th>Competitor</th>
+                        <th>Strengths / Focus</th>
+                        <th>Weaknesses / Gap</th>
+                        <th>Your Advantage</th>
+                      </tr>
+                    </thead>
+                    <tbody id="lbl-competitors-tbody">
+                      <!-- Populated dynamically -->
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 4: REVENUE & MVP ROADMAP -->
+          <div class="tab-content" id="tab-roadmap">
+            <div style="display: flex; flex-direction: column; gap: 24px;">
+              <!-- Revenue suggestions -->
+              <div class="glass-card">
+                <div class="card-header-with-icon">
+                  <div class="card-header-icon"><i data-lucide="dollar-sign"></i></div>
+                  <h3 class="card-title">Monetization & Revenue Models</h3>
+                </div>
+                
+                <div class="revenue-grid" id="lbl-revenue-grid">
+                  <!-- Dynamic cards -->
+                </div>
+              </div>
+
+              <!-- MVP roadmap -->
+              <div class="glass-card">
+                <div class="card-header-with-icon emerald">
+                  <div class="card-header-icon"><i data-lucide="map"></i></div>
+                  <h3 class="card-title">MVP Validation Roadmap</h3>
+                </div>
+                
+                <div class="timeline-container" id="lbl-timeline-container">
+                  <!-- Dynamic timeline content -->
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 5: PITCH DECK CONTENT -->
+          <div class="tab-content" id="tab-pitch">
+            <div class="glass-card pitch-deck-container">
+              <div class="card-header-with-icon blue">
+                <div class="card-header-icon"><i data-lucide="presentation"></i></div>
+                <h3 class="card-title">Pitch Deck Generator</h3>
+              </div>
+              
+              <div class="slide-viewer-box">
+                <div class="slide-number-badge" id="slide-index-badge">Slide 1 / 10</div>
+                <h2 class="slide-title" id="slide-title">1. Title Slide</h2>
+                
+                <div class="slide-content-area" id="slide-content">
+                  <!-- Dynamic Slide Content -->
+                </div>
+                
+                <div class="slide-controls">
+                  <button class="btn-copy-slide" id="btn-copy-slide">
+                    <i data-lucide="copy" style="width: 14px; height: 14px;"></i>
+                    <span id="btn-copy-slide-text">Copy Slide Outline</span>
+                  </button>
+                  
+                  <div class="slide-nav">
+                    <button class="btn-nav-slide" id="btn-slide-prev" disabled>
+                      <i data-lucide="chevron-left" style="width: 20px; height: 20px;"></i>
+                    </button>
+                    <button class="btn-nav-slide" id="btn-slide-next">
+                      <i data-lucide="chevron-right" style="width: 20px; height: 20px;"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- API KEY CONFIGURATION MODAL -->
+  <div class="modal-overlay" id="modal-config">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 class="modal-title">AI Engine Settings</h3>
+        <button class="btn-close-modal" id="btn-close-config-modal">&times;</button>
+      </div>
+      
+      <div class="form-group">
+        <label class="form-label" for="api-key-input">Gemini API Key</label>
+        <input class="form-input" type="password" id="api-key-input" placeholder="AIzaSy...">
+        <div class="api-instructions">
+          Your key is saved locally in your browser and is never sent to any server except Google's APIs directly.
+          <br>Get a key from <a href="https://aistudio.google.com/" target="_blank" rel="noopener noreferrer">Google AI Studio</a>.
+        </div>
+      </div>
+      
+      <div class="form-group">
+        <label class="form-label" for="api-model-select">Gemini Model</label>
+        <select class="form-select" id="api-model-select">
+          <option value="gemini-2.5-flash">Gemini 2.5 Flash (Recommended)</option>
+          <option value="gemini-1.5-flash">Gemini 1.5 Flash (Stable)</option>
+          <option value="gemini-1.5-pro">Gemini 1.5 Pro (High Quality)</option>
+        </select>
+      </div>
+      
+      <div style="display: flex; gap: 12px; margin-top: 24px;">
+        <button class="btn-action" style="flex:1" id="btn-clear-key">Clear Key</button>
+        <button class="btn-action btn-action-primary" style="flex:1" id="btn-save-config">Save Settings</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="ai.js"></script>
+  <script src="app.js"></script>
+  
+  <script>
+    // Initialize Lucide icons on startup
+    lucide.createIcons();
+  </script>
+</body>
+</html>
