@@ -1,0 +1,22 @@
+{
+  "name": "startup-guru",
+  "version": "1.0.0",
+  "description": "AI-Powered Startup Idea Validator and Refiner",
+  "main": "index.html",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "keywords": [
+    "startup",
+    "validator",
+    "ai",
+    "gemini"
+  ],
+  "author": "Startup Guru",
+  "license": "ISC",
+  "devDependencies": {
+    "vite": "^5.0.0"
+  }
+}
