@@ -1,6 +1,6 @@
 {
   "name": "startup-guru",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "AI-Powered Startup Idea Validator and Refiner",
   "main": "index.html",
   "scripts": {
